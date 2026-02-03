@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 350px;
+    }
+
+    .card img {
+      width: 120px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      font-weight: bold;
+    }
+
+    #noBtn {
+      background: #e0e0e0;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Cute cat" />
+    <h1 id="question">Adeola, will you be my valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes?</button>
+      <button id="noBtn">No?</button>
+    </div>
+  </div>
+
+  <script>
+    const noMessages = [
+      "Are you sure? 😳",
+      "Please don’t hurt me habibi 🥺",
+      "I’m really going to cry babe 😭",
+      "Last chance 😶"
+    ];
+
+    let noClickCount = 0;
+    let yesScale = 1;
+
+    const question = document.getElementById('question');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.addEventListener('click', () => {
+      if (noClickCount < noMessages.length) {
+        question.textContent = noMessages[noClickCount];
+        noClickCount++;
+      }
+
+      yesScale += 0.2;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      question.textContent = "Yayyy! 💕 See you on Valentine’s Day 😍";
+      noBtn.style.display = 'none';
+      yesBtn.style.transform = 'scale(1.2)';
+    });
+  </script>
+</body>
+</html>
